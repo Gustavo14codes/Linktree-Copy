@@ -1,50 +1,240 @@
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: hsla(221, 60%, 72%, 1);
-    background: linear-gradient(135deg, hsla(221, 60%, 72%, 1) 31%, hsla(220, 90%, 39%, 1) 83%);
-    background: -moz-linear-gradient(135deg, hsla(221, 60%, 72%, 1) 31%, hsla(220, 90%, 39%, 1) 83%);
-    background: -webkit-linear-gradient(135deg, hsla(221, 60%, 72%, 1) 31%, hsla(220, 90%, 39%, 1) 83%);
-    filter: progid: DXImageTransform.Microsoft.gradient(startColorstr="#8EA9E3", endColorstr="#0A45BB", GradientType=1);
-    color: #fff;
-    height: 100vh;
-    margin: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+:root {
+    --vidro: rgba(255, 255, 255, 0.2);
+    --claro: #ffffff;
+    --rosa: hsla(0, 60%, 73%, 1);
+    --vermelho: hsla(0, 87%, 66%, 1);
 }
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: linear-gradient(135deg,
+            hsla(221, 60%, 72%, 1) 31%,
+            hsla(220, 90%, 39%, 1) 83%);
+
+    color: var(--claro);
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 50px 20px;
+}
+
+/* Perfil e links */
+
 .container {
-    background-color: transparent;
-    border-radius: 10px;
+    width: 100%;
+    max-width: 400px;
     padding: 20px;
     text-align: center;
-    width: 300px;
-    max-width: 80%;
+    background-color: transparent;
+    border-radius: 10px;
 }
 
 .profile {
     width: 100px;
     height: 100px;
-    border-radius: 50%;
+
     object-fit: cover;
+    border-radius: 50%;
     border: 3px solid #4284da;
 }
 
-.sub-title {
-    margin-bottom: 50px;
+.container h1 {
+    margin-top: 20px;
+    font-size: 2rem;
 }
 
+.sub-title {
+    margin-top: 10px;
+    margin-bottom: 40px;
+}
+
+/* Links sociais */
+
 .links {
+    width: 100%;
+
     display: flex;
     align-items: center;
-    justify-content: space-around;
-    padding: 5px 10px;
-    border-radius: 5px;
-    margin: 20px 0px;
+    justify-content: flex-start;
+    gap: 30px;
+
+    margin: 20px 0;
+    padding: 10px 20px;
+
+    color: var(--claro);
     text-decoration: none;
     background-color: transparent;
+    border-radius: 8px;
 
-    p {
-        color: #ffffff;
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.links:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    transform: translateY(-3px);
+}
+
+.links img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+
+.links p {
+    color: var(--claro);
+    font-size: 1.1rem;
+}
+
+/* Área de contato */
+
+.contatos {
+    width: 100%;
+    padding: 60px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contato-titulo {
+    margin-bottom: 40px;
+    font-size: 3rem;
+    text-align: center;
+}
+
+.formulario-contatos {
+    width: 100%;
+    max-width: 600px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 2rem;
+
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--vidro);
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.grupo-form {
+    width: 100%;
+    margin-bottom: 1.5rem;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.grupo-form label {
+    margin-bottom: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.campo-form {
+    width: 100%;
+    padding: 1rem;
+
+    color: var(--claro);
+    background: rgba(0, 0, 0, 0.1);
+
+    border: 1px solid var(--vidro);
+    border-radius: 8px;
+    outline: none;
+}
+
+.campo-form::placeholder {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+textarea.campo-form {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.campo-form:focus {
+    border-color: var(--vermelho);
+    box-shadow: 0 0 10px var(--rosa);
+}
+
+/* Botão */
+
+.botao-form {
+    width: 100%;
+    padding: 1rem 2rem;
+
+    color: var(--claro);
+    font-weight: bold;
+
+    background: linear-gradient(135deg,
+            var(--rosa) 6%,
+            var(--vermelho) 45%);
+
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.botao-form:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px var(--rosa);
+}
+
+/* Animação opcional */
+
+@keyframes flutuar {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Celular */
+
+@media (max-width: 600px) {
+    body {
+        padding: 30px 10px;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+    .contatos {
+        padding: 40px 10px;
+    }
+
+    .contato-titulo {
+        font-size: 2.2rem;
+    }
+
+    .formulario-contatos {
+        padding: 1.5rem;
+    }
+
+    .links img {
+        width: 55px;
+        height: 55px;
     }
 }
